@@ -1,15 +1,14 @@
-# DECODE lang
+# LUA Zenroom - DECODE project
 
 Restricted execution environment for LUA based blockchain language
 implementation. For more information see [docs](docs).
 
-This implementation has no threading support, so no parallel
-execution: the binary produced is fully static and designed to be
-executed as a new process for each new script.
+The binary produced is fully static and designed to be executed as a new process for each new script.
 
 ## Build instructions
 
 If you have cloned this source code from git, then do:
+
 ```
 git submodule update --init --recursive
 ```
@@ -21,8 +20,15 @@ make bootstrap
 ```
 
 Then at last run the build command:
+
 ```
 make
+```
+
+To run tests:
+
+```
+make check
 ```
 
 ## Crypto functionalities
@@ -39,7 +45,7 @@ monocypher/luanacha implementation:
 
 ### Crypto API
 
-Here a summary of calls available.
+Here a summary of calls available. This API is subject to change and more functions will be added according to requirements for the implementation of attribute based cryptographi in DECODE.
 
 
 ```
