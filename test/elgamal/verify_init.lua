@@ -60,3 +60,9 @@ for i = 1, size do
 
   verifyzero(a, b, c, rx)
 end
+export = JSON.encode(
+   {
+      ok = true
+   }
+)
+print(export)
