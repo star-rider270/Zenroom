@@ -11,9 +11,91 @@ Now to learn this very simple language, lets dive into some examples.
 
 Keep in mind that statements in yellow boxes are actual Zencode being executed.
 
-# Symmetric encryption
+# Memory model
+
+Zencode contracts operate in 3 phases:
+
+1. **Given** - validates the input
+2. **When** - processes the contents
+3. **Then** - prints out the results
+
+The 3 separate blocks of code also correspond to 3 separate memory areas, sealed by some security measures.
+
+![Zencode documentation diagram](img/zencode_diagram.png)
+
+All data processed has first to pass the validation phase according to scenario specific data schemas.
+
+**Good Practice**: start your Zencode noting down the Zenroom version you are using!
+
+```
+rule check version 1.0.0
+```
+
+## Input
+
+Data provided as input (from **data** and **keys**) is all imported
+automatically from JSON or CBOR binary formats.
+
+
+```yaml
+given:
+  - {given: nothing} # checks input is really empty
+  - {given: 'I introduce myself as '''''} # open a section { "WhoAmI": ... }
+  - {given: 'I am known as '''''} # same as above
+  - {given: 'I am '''''} # same as above
+  - {given: 'I have a valid '''''} # import data named validated with same name schema
+  - {given: 'I have a '''''} # import data named without validation
+  - {given: 'I have my valid '''''} # import data named validated under my section
+  - {given: 'I have my '''''} # import data named under my section without validation
+  - {given: 'I have inside '''' a valid '''''} # import validated data from inside a section 
+  - {given: 'I have inside '''' a '''''} # import data from inside a section
+  - {given: 'I have a valid '''' inside '''''} # same as above, inverted order of arguments
+  - {given: 'I have a valid '''' in '''''} # same as above
+  - {given: 'I have a valid '''' from '''''} # same as above (courtesy synonyms)
+  - {given: 'I have a '''' inside '''''} # and more courtesy
+  - {given: 'I have a '''' in '''''}
+  - {given: 'I have a '''' from '''''}
+  - {given: 'I have a valid '''' from '''''}
+  - {given: 'I set '''' to '''''} # 
+  - {given: 'the '''' is valid'}
+```
+
+Settings:
+```txt
+rule input encoding [ url64 | base64 | hex | bin ]
+rule input format [ json | cbor ]
+```
+## Output
+
+Output is all exported in JSON or CBOR
+
+```yaml
+then:
+  - {then: 'print '''' '''''}
+  - {then: 'print all data'}
+  - {then: 'print my data'}
+  - {then: 'print my '''''}
+  - {then: 'print as '''' my '''''}
+  - {then: 'print my '''' as '''''}
+  - {then: 'print the '''''}
+  - {then: 'print as '''' the '''''}
+  - {then: 'print as '''' the '''' inside '''''}
+```
+
+Settings:
+```txt
+rule output encoding [ url64 | base64 | hex | bin ]
+rule output format [ json | cbor ]
+```
+# Symmetric encryption 
 
 This is a simple tecnique to hide a secret using a common password known to all people.
+
+```yaml
+  # if a 'header' is set will authenticate to destination
+  - {when: 'I encrypt the '''' to '''' with '''''}
+  - {when: 'I decrypt the '''' to '''' with '''''}
+```
 
 Let's imagine two people who want to communicate secretly: Alice and Bob.
 
@@ -39,6 +121,11 @@ Fortunately its pretty simple to do using Zencode.
 
 ## Key generation and exchange
 
+```yaml
+  - {when: 'I create my new keypair'}
+  - {when: 'I generate my keys'}
+```
+
 ![Zencode to generate asymmetric keypairs](img/ecdh_keygen.svg)
 
 After both Alice and Bob have their own keypairs and they both know
@@ -46,6 +133,12 @@ each other public key we can move forward to do asymmetric encryption
 and signatures.
 
 ## Public-key Encryption (ECDH)
+
+```yaml
+  # if a 'header' is set will authenticate to destination
+  - {when: 'I encrypt the '''' to '''' for '''''}
+  - {when: 'I decrypt the '''' from '''' to '''''}
+```
 
 ![Zencode to encrypt using asymmetric keypairs](img/ecdh_crypt.svg)
 
@@ -72,49 +165,31 @@ public information that accompany the secret.
 
 ## Public-key Signature (ECDSA)
 
+```yaml
+  - {when: 'I sign the '''' as '''''}
+  - {when: 'I verify the '''' is authentic'}
+```
+
 ![Zencode to sign using asymmetric keypairs](img/ecdsa_sign.svg)
 
 In this example Alice uses her private key to sign and authenticate a
 message. Bob or anyone else can use Alice's public key to prove that
 the integrity of the message is kept intact and that she signed it.
 
-# Memory model
-
-Zencode contracts operate in 3 phases:
-
-1. **Given** - validates the input
-2. **When** - processes the contents
-3. **Then** - prints out the results
-
-The 3 separate blocks of code also correspond to 3 separate memory areas, sealed by some security measures.
-
-![Zencode documentation diagram](img/zencode_diagram.png)
-
-All data processed has first to pass the validation phase according to scenario specific data schemas.
-
 # List of statements
 
+## 
+
 ```yaml
-data:
-  - {then: 'print '''' '''''}
-  - {then: 'print all data'}
-  - {then: 'print my data'}
-  - {then: 'print my '''''}
-  - {then: 'print my draft'}
-  - {then: 'print as '''' my draft'}
-  - {then: 'print my draft as '''''}
-  - {then: 'print as '''' my '''''}
-  - {then: 'print the '''''}
-  - {then: 'print as '''' the '''''}
-  - {then: 'print as '''' the '''' inside '''''}
-  - {then: debug}
-basic:
-  - {when: 'I create my new keypair'}
-  - {when: 'I generate my keys'}
-  - {when: 'I encrypt the '''' to '''' for '''''}
-  - {when: 'I decrypt the '''' to '''''}
-  - {when: 'I sign the draft as '''''}
-  - {when: 'I verify the '''' is authentic'}
+echo when:
+  - {when: 'I draft the string '''''}
+  - {when: 'I set '''' as '''' with '''''}
+  - {when: 'I append '''' as '''' to '''''}
+  - {when: 'I write '''' as '''' in '''''}
+  - {when: 'I set '''' to '''''}
+  - {when: 'I append '''' to '''''}
+  - {when: 'I write '''' in '''''}
+  - {when: 'I create a random '''''}
 coconut:
   - {when: 'I create my new credential keypair'}
   - {when: 'I create my new credential request keypair'}
@@ -136,4 +211,46 @@ coconut:
   - {when: 'I add the signature to the petition'}
   - {when: 'I tally the petition'}
   - {when: 'I count the petition results'}
+simple:
+  - {when: 'I create my new keypair'}
+  - {when: 'I generate my keys'}
+  - {when: 'I encrypt the '''' to '''' with '''''}
+  - {when: 'I decrypt the '''' to '''' with '''''}
+  - {when: 'I encrypt the '''' to '''' for '''''}
+  - {when: 'I decrypt the '''' from '''' to '''''}
+  - {when: 'I sign the '''' as '''''}
+  - {when: 'I verify the '''' is authentic'}
+given:
+  - {given: nothing}
+  - {given: 'I introduce myself as '''''}
+  - {given: 'I am known as '''''}
+  - {given: 'I am '''''}
+  - {given: 'I have a valid '''''}
+  - {given: 'I have a '''''}
+  - {given: 'I have my valid '''''}
+  - {given: 'I have my '''''}
+  - {given: 'I have inside '''' a valid '''''}
+  - {given: 'I have inside '''' a '''''}
+  - {given: 'I have a valid '''' inside '''''}
+  - {given: 'I have a valid '''' in '''''}
+  - {given: 'I have a valid '''' from '''''}
+  - {given: 'I have a '''' inside '''''}
+  - {given: 'I have a '''' in '''''}
+  - {given: 'I have a '''' from '''''}
+  - {given: 'I have a valid '''' from '''''}
+  - {given: 'I set '''' to '''''}
+  - {given: 'the '''' is valid'}
+then:
+  - {then: 'print '''' '''''}
+  - {then: 'print all data'}
+  - {then: 'print my data'}
+  - {then: 'print all my data'}
+  - {then: 'print my '''''}
+  - {then: 'print as '''' my '''''}
+  - {then: 'print my '''' as '''''}
+  - {then: 'print the '''''}
+  - {then: 'print as '''' the '''''}
+  - {then: 'print the '''' as '''''}
+  - {then: 'print as '''' the '''' inside '''''}
+  - {then: 'print the '''' as '''' inside '''''}
 ```
