@@ -1,56 +1,55 @@
-import 'core-js/stable'
-import 'regenerator-runtime/runtime'
+import 'core-js/stable';
+import Zenroom from '../dist/lib/zenroom.js';
 
-import Zenroom from '../dist/lib/zenroom.js'
-const C = Zenroom()
+const C = Zenroom();
 
 /* istanbul ignore next */
 const zenroomExec = (script, conf = null, keys = null, data = null) => {
-  C.then(Module => {
+  C.then((Module) => {
     Module.ccall(
       'zenroom_exec',
       'number',
       ['string', 'string', 'string', 'string'],
-      [script, conf, keys, data]
-    )
-  })
-}
+      [script, conf, keys, data],
+    );
+  });
+};
 
 /* istanbul ignore next */
 const zencodeExec = (script, conf = null, keys = null, data = null) => {
-  C.then(Module => {
+  C.then((Module) => {
     Module.ccall(
       'zencode_exec',
       'number',
       ['string', 'string', 'string', 'string'],
-      [script, conf, keys, data]
-    )
-  })
-}
+      [script, conf, keys, data],
+    );
+  });
+};
 
 const stringify = (field) => {
   if (!field) {
-    return null
+    return null;
   }
 
   try {
-    return JSON.stringify(JSON.parse(field))
+    return JSON.stringify(JSON.parse(field));
   } catch (e) {
     if (typeof field === 'object') {
-      return JSON.stringify(field)
-    } else if (typeof field === 'string') {
-      return field
+      return JSON.stringify(field);
+    } if (typeof field === 'string') {
+      return field;
     }
   }
-}
+};
 
 const zenroom = (function () {
-  let self = {}
-  self.options = {}
+  let self = {};
+  self.options = {};
 
   const __debug = function () {
-    return self
-  }
+    return self;
+  };
 
   /**
    * Set the zenroom script to run
@@ -72,9 +71,9 @@ const zenroom = (function () {
    * @returns {zenroom} the zenroom module
    */
   const script = function (script) {
-    self.script = script
-    return this
-  }
+    self.script = script;
+    return this;
+  };
 
   /**
    * Set the keys JSON for you zenroom execution
@@ -99,9 +98,9 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const keys = function (keys) {
-    self.keys = stringify(keys)
-    return this
-  }
+    self.keys = stringify(keys);
+    return this;
+  };
 
   /**
    * Set the data for your zenroom execution
@@ -126,9 +125,9 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const data = function (data) {
-    self.data = stringify(data)
-    return this
-  }
+    self.data = stringify(data);
+    return this;
+  };
 
   /**
    * Set the conf before your zenroom execution
@@ -149,9 +148,9 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const conf = function (conf) {
-    self.conf = conf
-    return this
-  }
+    self.conf = conf;
+    return this;
+  };
 
   /**
    * Set the print_err callback to customize
@@ -173,13 +172,13 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const print_err = function (e) {
-    self.print_err = e
-    C.then(Module => {
-      Module.print_err = text => self.print_err(text)
-    })
+    self.print_err = e;
+    C.then((Module) => {
+      Module.print_err = (text) => self.print_err(text);
+    });
 
-    return this
-  }
+    return this;
+  };
 
   /**
    * Set the print callback to customize
@@ -201,13 +200,13 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const print = function (printFunction) {
-    self.print = printFunction
-    C.then(Module => {
-      Module.print = text => self.print(text)
-    })
+    self.print = printFunction;
+    C.then((Module) => {
+      Module.print = (text) => self.print(text);
+    });
 
-    return this
-  }
+    return this;
+  };
 
   /**
    * Set the success callback that is executed after a successful execution of zenroom
@@ -227,12 +226,12 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const success = function (successCallback) {
-    self.success = successCallback
-    C.then(Module => {
-      Module.exec_ok = successCallback
-    })
-    return this
-  }
+    self.success = successCallback;
+    C.then((Module) => {
+      Module.exec_ok = successCallback;
+    });
+    return this;
+  };
 
   /**
    * Set the error callback that is executed after an unsuccessful execution of zenroom
@@ -252,12 +251,12 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const error = function (errorCallback) {
-    self.error = errorCallback
-    C.then(Module => {
-      Module.exec_error = errorCallback
-    })
-    return this
-  }
+    self.error = errorCallback;
+    C.then((Module) => {
+      Module.exec_error = errorCallback;
+    });
+    return this;
+  };
 
   /**
    * Execute the zenroom vm (using the previously setted options)
@@ -278,9 +277,9 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const zenroom_exec = function () {
-    zenroomExec(self.script, self.conf, self.keys, self.data)
-    return this
-  }
+    zenroomExec(self.script, self.conf, self.keys, self.data);
+    return this;
+  };
 
   /**
    * Execute zencode contracts (using the previously setted options)
@@ -301,9 +300,9 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const zencode_exec = function () {
-    zencodeExec(self.script, self.conf, self.keys, self.data)
-    return this
-  }
+    zencodeExec(self.script, self.conf, self.keys, self.data);
+    return this;
+  };
 
   /**
    * This method allows the configuration of your call by passing one
@@ -366,26 +365,26 @@ const zenroom = (function () {
    */
   const init = function (options) {
     /* istanbul ignore next */
-    self.options = Object.assign(self.options, options) || {}
+    self.options = Object.assign(self.options, options) || {};
 
-    script(self.options.script || '')
-    keys(self.options.keys || null)
-    conf(self.options.conf || null)
-    data(self.options.data || null)
-    print(self.options.print || (text => console.log(text)))
-    print_err(self.options.print_err || (text => console.error(text)))
-    success(self.options.success || new Function()) // eslint-disable-line no-new-func
-    error(self.options.error || new Function()) // eslint-disable-line no-new-func
+    script(self.options.script || '');
+    keys(self.options.keys || null);
+    conf(self.options.conf || null);
+    data(self.options.data || null);
+    print(self.options.print || ((text) => console.log(text)));
+    print_err(self.options.print_err || ((text) => console.error(text)));
+    success(self.options.success || new Function()); // eslint-disable-line no-new-func
+    error(self.options.error || new Function()); // eslint-disable-line no-new-func
 
-    return this
-  }
+    return this;
+  };
 
   const __setup = function () {
-    print(self.print || (text => console.log(text)))
-    print_err(self.print_err || (text => console.error(text)))
-    success(self.success || (() => {}))
-    error(self.error || (() => {}))
-  }
+    print(self.print || ((text) => console.log(text)));
+    print_err(self.print_err || ((text) => console.error(text)));
+    success(self.success || (() => {}));
+    error(self.error || (() => {}));
+  };
 
   /**
    * Reset the setted options already provided and cleans up the zenroom module
@@ -409,13 +408,13 @@ const zenroom = (function () {
    * @returns {object} the zenroom module
    */
   const reset = function () {
-    self = {}
-    self.options = {}
-    __setup()
-    return this
-  }
+    self = {};
+    self.options = {};
+    __setup();
+    return this;
+  };
 
-  __setup()
+  __setup();
 
   return {
     script,
@@ -430,8 +429,8 @@ const zenroom = (function () {
     error,
     init,
     reset,
-    __debug
-  }
-})()
+    __debug,
+  };
+}());
 
-module.exports = zenroom
+module.exports = zenroom;
