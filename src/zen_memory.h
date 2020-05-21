@@ -30,7 +30,4 @@ void *system_alloc(size_t size);
 void *system_realloc(void *ptr, size_t size);
 void  system_free(void *ptr);
 
-// supported memory managers: lwmem, jemalloc, system
-typedef enum { LW, JE, SYS } mmtype;
-
 #endif
