@@ -1,4 +1,4 @@
-Rule check version 2.0.0
+Rule check version 4.42
 Scenario qp
 Given I have a 'mldsa44 public key'
 and I have a 'mldsa44 signature'
