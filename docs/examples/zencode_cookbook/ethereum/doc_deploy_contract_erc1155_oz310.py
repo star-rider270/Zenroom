@@ -27,7 +27,7 @@ with open("./zen1155.sol", "r") as file:
     compiled_sol = compile_standard(
         {
             "language": "Solidity",
-            "sources": {"Inkan1155.sol": {"content": simple_storage_file}},
+            "sources": {"zen1155.sol": {"content": simple_storage_file}},
             "settings": {
                 "outputSelection": {
                     "*": {"*": ["abi", "metadata", "evm.bytecode", "evm.sourceMap"]}
@@ -43,10 +43,10 @@ with open("compiled_code.json", "w") as file:
 
 
 # get bytecode
-bytecode = compiled_sol["contracts"]["Inkan1155.sol"]["Inkan1155"]["evm"]["bytecode"]["object"]
+bytecode = compiled_sol["contracts"]["zen1155.sol"]["zen1155"]["evm"]["bytecode"]["object"]
 
 # get abi
-abi = json.loads(compiled_sol["contracts"]["Inkan1155.sol"]["Inkan1155"]["metadata"])["output"]["abi"]
+abi = json.loads(compiled_sol["contracts"]["zen1155.sol"]["zen1155"]["metadata"])["output"]["abi"]
 
 print(abi)
 
