@@ -22,7 +22,7 @@ load_dotenv()
 with open("./zen721.sol", "r") as file:
     simple_storage_file = file.read()
 
-    install_solc("0.8.20")
+    install_solc("0.6.2")
 
     compiled_sol = compile_standard(
         {
@@ -34,7 +34,8 @@ with open("./zen721.sol", "r") as file:
                 }
             },
         },
-#        solc_version="0.8.20",
+        solc_binary="/usr/local/lib/python3.9/site-packages/solcx/bin/solc-v0.6.2",
+        allow_paths="/root/3.1.0/"
     )
 
 with open("compiled_code.json", "w") as file:
@@ -102,6 +103,6 @@ print("Waiting for transaction to finish...")
 tx_receipt = w3.eth.wait_for_transaction_receipt(tx_hash)
 print(f"Done! Contract deployed to {tx_receipt.contractAddress}")
 
-#Verification that code realy deployed (With OpenZeppilin 3.1.0 all work for ERC 1155)
+#Verification that code realy deployed (With OpenZeppilin 3.1.0 all work for ERC 721)
 my_code = w3.eth.get_code(tx_receipt.contractAddress)
-print(f"Verify code after deployed (Must be NOT b\' \' or change gas value 8000000) {my_code}")
+print(f"Verify code after deployed (Must be NOT b\' \' or change gas value to maximum 8000000) {my_code}")
