@@ -1,4 +1,4 @@
-# Make ❤️  with Zenroom and Javascript (part 3)
+# Make 💏 with Zencode and Javascript: use Zenroom in React
 
 
 
@@ -16,13 +16,12 @@ Let’s start by creating a standard React project with the [CRA](https://reactj
 npx create-react-app zenroom-react-test
 ```
 
-You should now have into `zencode-encrypt` a file structure like this
-
+Using npm you should now have into `zenroom-react-test` a file structure like this
 
 ```bash
 .
-├── README.md
 ├── package.json
+├── package-lock.json
 ├── public
 │   ├── favicon.ico
 │   ├── index.html
@@ -30,7 +29,8 @@ You should now have into `zencode-encrypt` a file structure like this
 │   ├── logo512.png
 │   ├── manifest.json
 │   └── robots.txt
-├── src
+├── README.md
+└── src
 │   ├── App.css
 │   ├── App.js
 │   ├── App.test.js
@@ -39,34 +39,95 @@ You should now have into `zencode-encrypt` a file structure like this
 │   ├── logo.svg
 │   ├── reportWebVitals.js
 │   └── setupTests.js
-└── yarn.lock
+└── node_modules
+│   ├── ...
 ```
 
+Before proceeding the following steps are necessary since `react-scripts`v5 excluded the support
+for some node features and polyfills:
+* Install `react-app-rewired` as a dev dependency
 
-Let's add **zenroom** as a dependency
+<!--- tabs:start -->
+
+### **npm**
 
 ```bash
-$ yarn add — dev zenroom
-yarn add v1.22.10
-[1/4] 🔍 Resolving packages…
-[2/4] 🚚 Fetching packages…
-[3/4] 🔗 Linking dependencies…
-[4/4] 🔨 Building fresh packages…
-success Saved lockfile.
-success Saved 1 new dependency.
-info Direct dependencies
-└─ zenroom@2.2.0-f6d8035
-info All dependencies
-└─ zenroom@2.2.0-f6d8035
-✨ Done in 11.59s.
+npm install --save-dev react-app-rewired
+```
+
+### **yarn**
+
+```bash
+yarn add --dev react-app-rewired
+```
+
+### **pnpm**
+
+```bash
+pnpm add --save-dev react-app-rewired
+```
+
+### **bun**
+
+```bash
+bun add --dev react-app-rewired
+```
+<!--- tabs:end -->
+* open the `package.json` and change the `scirpts` section with:
+```json
+{
+  "start": "react-app-rewired start",
+  "build": "react-app-rewired build",
+  "test": "react-app-rewired test",
+  "eject": "react-app-rewired eject"
+}
+```
+* create the `config-overrides.js` file and write in it:
+```js
+module.exports = function override(config) {
+    config.resolve.fallback = {
+        fs: false,
+        path: false,
+        crypto: false,
+        process: false,
+    };
+    return config;
+};
 ```
 
 
+We are almost there! Now let's add **zenroom** as a dependency
+
+<!--- tabs:start -->
+
+### **npm**
+
+```bash
+npm install zenroom
+```
+
+### **yarn**
+
+```bash
+yarn add zenroom
+```
+
+### **pnpm**
+
+```bash
+pnpm add zenroom
+```
+
+### **bun**
+
+```bash
+bun add zenroom
+```
+
+<!--- tabs:end -->
+
 We are now ready to start with our `hello world` smart contract!
-
-Edit the `App.js` as such:
-
-
+Edit the `src/App.js` as such:
 
 ```javascript
 import {useEffect, useState} from 'react'
@@ -97,14 +158,37 @@ function App() {
 export default App;
 ```
 
-and now if you run the server with
+and start the app:
+
+<!--- tabs:start -->
+
+### **npm**
+
+```bash
+npm start
+```
+
+### **yarn**
 
 ```bash
 yarn start
 ```
 
+### **pnpm**
 
-You are good to go, open `http://localhost:3000/` and you should see something like: 
+```bash
+pnpm start
+```
+
+### **bun**
+
+```bash
+bun start
+```
+
+<!--- tabs:end -->
+
+You are good to go, open `http://localhost:3000/` and you should see something like:
 
 
 ![Result of zenCode on React](../_media/images/zenroom-react1.png)
@@ -116,14 +200,43 @@ Hoorayyy!!!  You just run a Zencode smart contract in React with no fuss. 🥳�
 
 Now that we saw how the basics works, let’s proceed with some sophistication: let’s encrypt a message with a password/secret with **ECDH (Elliptic-curve Diffie–Hellman)** on the elliptic curve SECP256K1 sounds complicated, isn’t it?
 
+Firstl install some other packages:
 
+<!--- tabs:start -->
 
+### **npm**
+
+```bash
+npm install reactstrap @microlink/react-json-view
+```
+
+### **yarn**
+
+```bash
+yarn add reactstrap @microlink/react-json-view
+```
+
+### **pnpm**
+
+```bash
+pnpm add reactstrap @microlink/react-json-view
+```
+
+### **bun**
+
+```bash
+bun add reactstrap @microlink/react-json-view
+```
+
+<!--- tabs:end -->
+
+now edit again the `src/App.js` file:
 
 ```javascript
 import { useEffect, useState } from "react";
 import { zencode_exec } from "zenroom";
 import { Form, FormGroup, Label, Input, Container } from "reactstrap";
-import ReactJson from "react-json-view";
+import ReactJson from "@microlink/react-json-view";
 
 function App() {
   const [result, setResult] = useState({});
@@ -131,15 +244,15 @@ function App() {
   const [password, setPassword] = useState("");
 
   useEffect(() => {
-    const conf = "memmanager=lw";
+    const conf = "debug=1";
     const encrypt = async (message, password) => {
       if (!message || !password) return;
       const keys = JSON.stringify({ password });
       const data = JSON.stringify({ message });
-      const contract = `Scenario 'ecdh': Encrypt a message with a password/secret 
-        Given that I have a 'string' named 'password' 
-        and that I have a 'string' named 'message' 
-        When I encrypt the secret message 'message' with 'password' 
+      const contract = `Scenario 'ecdh': Encrypt a message with a password/secret
+        Given that I have a 'string' named 'password'
+        and that I have a 'string' named 'message'
+        When I encrypt the secret message 'message' with 'password'
         Then print the 'secret message'`;
       const { result } = await zencode_exec(contract, { data, keys, conf });
       setResult(JSON.parse(result));
@@ -177,7 +290,6 @@ function App() {
     </Container>
   );
 }
-
 export default App;
 ```
 
@@ -189,10 +301,6 @@ Et voila 🤯 as easy as the hello the world! We added an encryption function, a
 
 
 
-It's embarrassing fast, encryption with password over Elliptic-curve Diffie–Hellman on curve SECP256K1 in react! Now hold tight until next week for the part 4… in the meantime clap this post and spread it all over the socials. 
+It's embarrassing fast, encryption with password over Elliptic-curve Diffie–Hellman on curve SECP256K1 in react! Now hold tight until next week for the part 4… in the meantime clap this post and spread it all over the socials.
 
 One last thing, you’ll find the working code project on [Github](https://github.com/dyne/blog-code-samples/tree/master/zencode-javascript-series/part3-react)
-
-
-
-
